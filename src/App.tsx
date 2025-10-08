@@ -7,7 +7,7 @@ import { getCalendarRatesMap } from "@/lib/populate";
 import { toLocalISODate } from "@/lib/utils";
 import { useLiveQuery } from "dexie-react-hooks";
 import { DatabaseIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import bgImage from "@/assets/bg-image.jpg";
 
@@ -25,6 +25,15 @@ export default function App() {
     await new Promise((resolve) => setTimeout(resolve, 200));
     return getCalendarRatesMap();
   }, []);
+
+  useEffect(() => {
+    if (rates && calendarRates) {
+      if (rates.length === 0 || Object.keys(calendarRates).length === 0) {
+        resetDatabase();
+      }
+      return;
+    }
+  }, [rates, calendarRates]);
 
   return (
     <>
